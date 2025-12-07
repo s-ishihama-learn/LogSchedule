@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE struts-config PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 1.3//EN"
+        "http://struts.apache.org/dtds/struts-config_1_3.dtd">
+
+<struts-config>
+
+    <form-beans>
+        <form-bean name="LoginForm" type="jp.logware.schedule.form.LoginActionForm" />
+        <form-bean name="MenuForm" type="jp.logware.schedule.form.MenuActionForm" />
+        <form-bean name="ChangePasswdForm" type="jp.logware.schedule.form.ChangePasswdActionForm" />
+        <form-bean name="InfoForm" type="jp.logware.schedule.form.master.InfoEditActionForm" />
+
+        <form-bean name="ScheduleMonthForm" type="jp.logware.schedule.form.schedule.ScheduleMonthActionForm" />
+        <form-bean name="ScheduleWeekForm" type="jp.logware.schedule.form.schedule.ScheduleWeekActionForm" />
+        <form-bean name="ViewUserForm" type="jp.logware.schedule.form.schedule.ViewUserActionForm" />
+        <form-bean name="ViewGroupUserForm" type="jp.logware.schedule.form.schedule.ViewGroupUserActionForm" />
+        <form-bean name="ListScheduleForm" type="jp.logware.schedule.form.schedule.ListScheduleActionForm" />
+        <form-bean name="EditScheduleForm" type="jp.logware.schedule.form.schedule.EditScheduleActionForm" />
+
+        <form-bean name="DeptListForm" type="jp.logware.schedule.form.master.DeptListActionForm" />
+        <form-bean name="DeptEditForm" type="jp.logware.schedule.form.master.DeptEditActionForm" />
+        <form-bean name="UserListForm" type="jp.logware.schedule.form.master.UserListActionForm" />
+        <form-bean name="UserEditForm" type="jp.logware.schedule.form.master.UserEditActionForm" />
+        <form-bean name="UserInitForm" type="jp.logware.schedule.form.master.UserInitActionForm" />
+        <form-bean name="InfoListForm" type="jp.logware.schedule.form.master.InfoListActionForm" />
+        <form-bean name="InfoEditForm" type="jp.logware.schedule.form.master.InfoEditActionForm" />
+        <form-bean name="HolidayListForm" type="jp.logware.schedule.form.master.HolidayListActionForm" />
+        <form-bean name="HolidayEditForm" type="jp.logware.schedule.form.master.HolidayEditActionForm" />
+
+        <!-- エラー画面 -->
+        <form-bean name="ErrorForm" type="jp.logware.schedule.form.ErrorActionForm" />
+    </form-beans>
+
+    <global-exceptions>
+        <exception type="jp.logware.project.common.AuthException" key="invalid.access" path="/jsp/error.jsp"/>
+        <exception type="java.lang.Exception" key="errors.exception" path="/jsp/error.jsp"/>
+    </global-exceptions>
+
+    <global-forwards />
+
+    <action-mappings>
+        <!-- ログイン -->
+        <action path="/Login"
+            type="jp.logware.schedule.action.LoginAction"
+            name="LoginForm"
+            scope="request"
+            validate="true"
+            input="/jsp/login.jsp" >
+            <forward name="scheduleMonth" path="/jsp/schedule/scheduleMonth.jsp" />
+            <forward name="initUser" path="/jsp/master/userInit.jsp" />
+            <forward name="login" path="/jsp/login.jsp" />
+            <forward name="error" path="/jsp/login.jsp" />
+        </action>
+
+        <!-- ヘッダメニュー -->
+        <action path="/Menu"
+            type="jp.logware.schedule.action.MenuAction"
+            name="MenuForm"
+            scope="request" >
+            <forward name="passwd" path="/jsp/changePasswd.jsp" />
+            <forward name="logout" path="/jsp/login.jsp" />
+            <forward name="error" path="/jsp/error.jsp" />
+        </action>
+
+        <!-- 管理者メニュー -->
+        <action path="/MenuAdmin"
+            type="jp.logware.schedule.action.MenuAdminAction"
+            name="MenuForm"
+            scope="request"
+            validate="true"
+            input="/jsp/navibar/naviAdmin.jsp" >
+            <forward name="viewMonth" path="/jsp/schedule/scheduleMonth.jsp" />
+            <forward name="viewUser" path="/jsp/schedule/viewUser.jsp" />
+            <forward name="viewWeek" path="/jsp/schedule/scheduleWeek.jsp" />
+            <forward name="viewGroup" path="/jsp/schedule/viewGroupUser.jsp" />
+            <forward name="deptList" path="/jsp/master/deptList.jsp" />
+            <forward name="userList" path="/jsp/master/userList.jsp" />
+            <forward name="typeList" path="/jsp/master/typeList.jsp" />
+            <forward name="infoList" path="/jsp/master/infoList.jsp" />
+            <forward name="holidayList" path="/jsp/master/holidayList.jsp" />
+            <forward name="search" path="/jsp/search.jsp" />
+            <forward name="error" path="/jsp/error.jsp" />
+        </action>
+
+        <!-- 承認者メニュー -->
+        <action path="/MenuApproval"
+            type="jp.logware.schedule.action.MenuApprovalAction"
+            name="MenuForm"
+            scope="request"
+            validate="true"
+            input="/jsp/navibar/naviApproval.jsp" >
+            <forward name="viewMonth" path="/jsp/schedule/scheduleMonth.jsp" />
+            <forward name="viewUser" path="/jsp/schedule/viewUser.jsp" />
+            <forward name="viewWeek" path="/jsp/schedule/scheduleWeek.jsp" />
+            <forward name="viewGroup" path="/jsp/schedule/viewGroupUser.jsp" />
+            <forward name="search" path="/jsp/search.jsp" />
+            <forward name="error" path="/jsp/error.jsp" />
+        </action>
+
+        <!-- 一般利用者メニュー -->
+        <action path="/MenuGeneral"
+            type="jp.logware.schedule.action.MenuGeneralAction"
+            name="MenuForm"
+            scope="request"
+            validate="true"
+            input="/jsp/navibar/naviGeneral.jsp" >
+            <forward name="viewMonth" path="/jsp/schedule/scheduleMonth.jsp" />
+            <forward name="viewUser" path="/jsp/schedule/viewUser.jsp" />
+            <forward name="viewWeek" path="/jsp/schedule/scheduleWeek.jsp" />
+            <forward name="viewGroup" path="/jsp/schedule/viewGroupUser.jsp" />
+            <forward name="search" path="/jsp/search.jsp" />
+            <forward name="error" path="/jsp/error.jsp" />
+        </action>
+
+        <!-- お知らせ -->
+        <action path="/InfoAction"
+            type="jp.logware.schedule.action.InfoAction"
+            name="InfoForm"
+            scope="request"
+            validate="false"
+            input="" >
+        </action>
+
+        <!-- パスワード変更 -->
+        <action path="/ChangePasswd"
+            type="jp.logware.schedule.action.ChangePasswdAction"
+            name="ChangePasswdForm"
+            scope="request"
+            validate="true"
+            input="/jsp/changePasswd.jsp" >
+            <forward name="change" path="/index.html" />
+            <forward name="cancelMonth" path="/jsp/schedule/scheduleMonth.jsp" />
+            <forward name="cancelWeek" path="/jsp/schedule/scheduleWeek.jsp" />
+            <forward name="error" path="/jsp/changePasswd.jsp" />
+        </action>
+
+        <!-- 月表示 -->
+        <action path="/ScheduleMonth"
+            type="jp.logware.schedule.action.schedule.ScheduleMonthAction"
+            name="ScheduleMonthForm"
+            scope="request"
+            validate="true"
+            input="/jsp/schedule/scheduleMonth.jsp" >
+            <forward name="lastMonth" path="/jsp/schedule/scheduleMonth.jsp" />
+            <forward name="nextMonth" path="/jsp/schedule/scheduleMonth.jsp" />
+            <forward name="new" path="/jsp/schedule/editSchedule.jsp" />
+            <forward name="time" path="/jsp/schedule/editSchedule.jsp" />
+            <forward name="schedule" path="/jsp/schedule/listSchedule.jsp" />
+            <forward name="report" path="/jsp/report/listReport.jsp" />
+            <forward name="error" path="/jsp/schedule/scheduleMonth.jsp" />
+        </action>
+
+        <!-- 表示利用者変更 -->
+        <action path="/ViewUser"
+            type="jp.logware.schedule.action.schedule.ViewUserAction"
+            name="ViewUserForm"
+            scope="request"
+            validate="true"
+            input="/jsp/schedule/viewUser.jsp" >
+            <forward name="change" path="/jsp/schedule/scheduleMonth.jsp" />
+            <forward name="cancel" path="/jsp/schedule/scheduleMonth.jsp" />
+            <forward name="error" path="/jsp/schedule/viewUser.jsp" />
+        </action>
+
+        <!-- 週表示 -->
+        <action path="/ScheduleWeek"
+            type="jp.logware.schedule.action.schedule.ScheduleWeekAction"
+            name="ScheduleWeekForm"
+            scope="request"
+            validate="true"
+            input="/jsp/schedule/scheduleWeek.jsp" >
+            <forward name="lastWeek" path="/jsp/schedule/scheduleWeek.jsp" />
+            <forward name="nextWeek" path="/jsp/schedule/scheduleWeek.jsp" />
+            <forward name="new" path="/jsp/schedule/editSchedule.jsp" />
+            <forward name="time" path="/jsp/schedule/editSchedule.jsp" />
+            <forward name="schedule" path="/jsp/schedule/listSchedule.jsp" />
+            <forward name="report" path="/jsp/report/listReport.jsp" />
+            <forward name="error" path="/jsp/schedule/scheduleWeek.jsp" />
+        </action>
+
+        <!-- 表示グループ設定 -->
+        <action path="/ViewGroupUser"
+            type="jp.logware.schedule.action.schedule.ViewGroupUserAction"
+            name="ViewGroupUserForm"
+            scope="request"
+            validate="true"
+            input="/jsp/schedule/viewGroupUser.jsp" >
+            <forward name="change" path="/jsp/schedule/scheduleWeek.jsp" />
+            <forward name="cancel" path="/jsp/schedule/scheduleWeek.jsp" />
+            <forward name="error" path="/jsp/schedule/viewGroupUser.jsp" />
+        </action>
+
+        <!-- スケジュール一覧 -->
+        <action path="/ListSchedule"
+            type="jp.logware.schedule.action.schedule.ListScheduleAction"
+            name="ListScheduleForm"
+            scope="request"
+            validate="true"
+            input="/jsp/schedule/listSchedule.jsp" >
+            <forward name="seq" path="/jsp/schedule/editSchedule.jsp" />
+            <forward name="cancelMonth" path="/jsp/schedule/scheduleMonth.jsp" />
+            <forward name="cancelWeek" path="/jsp/schedule/scheduleWeek.jsp" />
+            <forward name="error" path="/jsp/schedule/listSchedule.jsp" />
+        </action>
+
+        <!-- スケジュール登録 -->
+        <action path="/EditSchedule"
+            type="jp.logware.schedule.action.schedule.EditScheduleAction"
+            name="EditScheduleForm"
+            scope="request"
+            validate="true"
+            input="/jsp/schedule/editSchedule.jsp" >
+            <forward name="registMonth" path="/jsp/schedule/scheduleMonth.jsp" />
+            <forward name="registWeek" path="/jsp/schedule/scheduleWeek.jsp" />
+            <forward name="editMonth" path="/jsp/schedule/scheduleMonth.jsp" />
+            <forward name="editWeek" path="/jsp/schedule/scheduleWeek.jsp" />
+            <forward name="editList" path="/jsp/schedule/listSchedule.jsp" />
+            <forward name="deleteMonth" path="/jsp/schedule/scheduleMonth.jsp" />
+            <forward name="deleteWeek" path="/jsp/schedule/scheduleWeek.jsp" />
+            <forward name="deleteList" path="/jsp/schedule/listSchedule.jsp" />
+            <forward name="cancelMonth" path="/jsp/schedule/scheduleMonth.jsp" />
+            <forward name="cancelWeek" path="/jsp/schedule/scheduleWeek.jsp" />
+            <forward name="cancelList" path="/jsp/schedule/listSchedule.jsp" />
+            <forward name="error" path="/jsp/schedule/editSchedule.jsp" />
+        </action>
+
+        <!-- 部署マスタ一覧 -->
+        <action path="/DeptList"
+            type="jp.logware.schedule.action.master.DeptListAction"
+            name="DeptListForm"
+            scope="request"
+            validate="true"
+            input="/jsp/master/deptList.jsp" >
+            <forward name="new" path="/jsp/master/deptEdit.jsp" />
+            <forward name="name" path="/jsp/master/deptEdit.jsp" />
+            <forward name="error" path="/jsp/master/deptList.jsp" />
+        </action>
+
+        <!-- 部署マスタ編集 -->
+        <action path="/DeptEdit"
+            type="jp.logware.schedule.action.master.DeptEditAction"
+            name="DeptEditForm"
+            scope="request"
+            validate="true"
+            input="/jsp/master/deptEdit.jsp" >
+            <forward name="regist" path="/jsp/master/deptList.jsp" />
+            <forward name="edit" path="/jsp/master/deptList.jsp" />
+            <forward name="delete" path="/jsp/master/deptList.jsp" />
+            <forward name="cancel" path="/jsp/master/deptList.jsp" />
+            <forward name="error" path="/jsp/master/deptEdit.jsp" />
+        </action>
+
+        <!-- 利用者マスタ一覧 -->
+        <action path="/UserList"
+            type="jp.logware.schedule.action.master.UserListAction"
+            name="UserListForm"
+            scope="request"
+            validate="true"
+            input="/jsp/master/userList.jsp" >
+            <forward name="new" path="/jsp/master/userEdit.jsp" />
+            <forward name="name" path="/jsp/master/userEdit.jsp" />
+            <forward name="error" path="/jsp/master/userList.jsp" />
+        </action>
+
+        <!-- 利用者マスタ編集 -->
+        <action path="/UserEdit"
+            type="jp.logware.schedule.action.master.UserEditAction"
+            name="UserEditForm"
+            scope="request"
+            validate="true"
+            input="/jsp/master/userEdit.jsp" >
+            <forward name="regist" path="/jsp/master/userList.jsp" />
+            <forward name="edit" path="/jsp/master/userList.jsp" />
+            <forward name="delete" path="/jsp/master/userList.jsp" />
+            <forward name="cancel" path="/jsp/master/userList.jsp" />
+            <forward name="error" path="/jsp/master/userEdit.jsp" />
+        </action>
+
+        <!-- 初期管理者登録 -->
+        <action path="/UserInit"
+            type="jp.logware.schedule.action.master.UserInitAction"
+            name="UserInitForm"
+            scope="request"
+            validate="true"
+            input="/jsp/master/userInit.jsp" >
+            <forward name="regist" path="/jsp/login.jsp" />
+            <forward name="error" path="/jsp/master/userInit.jsp" />
+        </action>
+
+        <!-- お知らせ一覧 -->
+        <action path="/InfoList"
+            type="jp.logware.schedule.action.master.InfoListAction"
+            name="InfoListForm"
+            scope="request"
+            validate="true"
+            input="/jsp/master/infoList.jsp" >
+            <forward name="new" path="/jsp/master/infoEdit.jsp" />
+            <forward name="date" path="/jsp/master/infoEdit.jsp" />
+            <forward name="error" path="/jsp/master/infoList.jsp" />
+        </action>
+
+        <!-- お知らせ編集 -->
+        <action path="/InfoEdit"
+            type="jp.logware.schedule.action.master.InfoEditAction"
+            name="InfoEditForm"
+            scope="request"
+            validate="true"
+            input="/jsp/master/infoEdit.jsp" >
+            <forward name="regist" path="/jsp/master/infoList.jsp" />
+            <forward name="edit" path="/jsp/master/infoList.jsp" />
+            <forward name="delete" path="/jsp/master/infoList.jsp" />
+            <forward name="cancel" path="/jsp/master/infoList.jsp" />
+            <forward name="error" path="/jsp/master/infoEdit.jsp" />
+        </action>
+
+        <!-- 休日マスタ一覧 -->
+        <action path="/HolidayList"
+            type="jp.logware.schedule.action.master.HolidayListAction"
+            name="HolidayListForm"
+            scope="request"
+            validate="true"
+            input="/jsp/master/holidayList.jsp" >
+            <forward name="new" path="/jsp/master/holidayEdit.jsp" />
+            <forward name="date" path="/jsp/master/holidayEdit.jsp" />
+            <forward name="error" path="/jsp/master/holidayList.jsp" />
+        </action>
+
+        <!-- 休日マスタ編集 -->
+        <action path="/HolidayEdit"
+            type="jp.logware.schedule.action.master.HolidayEditAction"
+            name="HolidayEditForm"
+            scope="request"
+            validate="true"
+            input="/jsp/master/holidayEdit.jsp" >
+            <forward name="regist" path="/jsp/master/holidayList.jsp" />
+            <forward name="edit" path="/jsp/master/holidayList.jsp" />
+            <forward name="delete" path="/jsp/master/holidayList.jsp" />
+            <forward name="cancel" path="/jsp/master/holidayList.jsp" />
+            <forward name="error" path="/jsp/master/holidayEdit.jsp" />
+        </action>
+
+        <!-- エラー画面 -->
+        <action path="/Error"
+            type="jp.logware.schedule.action.ErrorAction"
+            name="ErrorForm"
+            scope="request"
+            validate="false"
+            input="/jsp/error.jsp" >
+            <forward name="login" path="/jsp/login.jsp" />
+            <forward name="error" path="/jsp/error.jsp" />
+        </action>
+    </action-mappings>
+
+    <message-resources parameter="application" />
+
+    <plug-in className="org.apache.struts.validator.ValidatorPlugIn">
+        <set-property
+            property="pathnames"
+            value="/WEB-INF/validator-rules.xml,/WEB-INF/validation.xml" />
+    </plug-in>
+
+</struts-config>

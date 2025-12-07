@@ -1,0 +1,1 @@
+CREATE DATABASE log_schedule ENCODING=UTF8 OWNER custuser TEMPLATE=template0;
